@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orion Ventures</title>
     <meta name="description" content="Orion Ventures partners with founders building enduring software, AI, and infrastructure companies from first check to scale." />
-    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -95,6 +95,20 @@
       }
       section[id], #portfolio { scroll-margin-top: 96px; }
       .logo-lockup { height: 36px; width: auto; }
+      .hero-breath {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 42%, rgba(6, 78, 59, 0.0) 62%, rgba(16, 185, 129, 0.28) 100%);
+        animation: heroBreath 10s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes heroBreath {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-breath { animation: none; opacity: 0.6; }
+      }
     </style>
   </head>
   <body class="min-h-screen text-white font-sans selection:bg-brand-500 selection:text-black">
@@ -136,6 +150,7 @@
 
     <main id="top">
       <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-premium-gradient">
+        <div class="hero-breath" aria-hidden="true"></div>
         <div
           class="absolute inset-0 z-0 opacity-40 mix-blend-overlay"
           style="background-image: url('https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2232&auto=format&fit=crop'); background-size: cover; background-position: center;"
