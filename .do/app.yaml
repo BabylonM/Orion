@@ -1,0 +1,14 @@
+name: orion
+region: nyc
+services:
+  - name: web
+    github:
+      repo: BabylonM/Orion
+      branch: main
+      deploy_on_push: true
+    source_dir: /
+    environment_slug: node-js
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    http_port: 8080
+    run_command: npm start
