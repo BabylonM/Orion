@@ -97,7 +97,7 @@ async function analyze(pitch) {
   const key = process.env.XAI_API_KEY;
   if (!key) {
     const error = new Error("The AI key is not set on the server yet.");
-    error.status = 503;
+    error.status = 422;
     throw error;
   }
 
@@ -130,7 +130,7 @@ async function analyze(pitch) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data?.error?.message || "The model did not answer.");
-    error.status = 502;
+    error.status = 422;
     throw error;
   }
 
@@ -140,7 +140,7 @@ async function analyze(pitch) {
     review = JSON.parse(text);
   } catch {
     const error = new Error("The model returned a review that could not be read.");
-    error.status = 502;
+    error.status = 422;
     throw error;
   }
   return review;
