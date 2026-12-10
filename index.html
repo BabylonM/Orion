@@ -106,6 +106,13 @@
         0%, 100% { opacity: 0.35; }
         50% { opacity: 1; }
       }
+      .hero-stars {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
       @media (prefers-reduced-motion: reduce) {
         .hero-breath { animation: none; opacity: 0.6; }
       }
@@ -151,6 +158,7 @@
     <main id="top">
       <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-premium-gradient">
         <div class="hero-breath" aria-hidden="true"></div>
+        <canvas id="hero-stars" class="hero-stars" aria-hidden="true"></canvas>
 
         <div class="container mx-auto px-6 relative z-10">
           <div class="max-w-4xl">
@@ -554,6 +562,73 @@
           resetAnalyze();
         }
       });
+    </script>
+    <script>
+      (() => {
+        const canvas = document.getElementById("hero-stars");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const dust = Array.from({ length: 170 }, () => ({
+          u: Math.random(),
+          y: (Math.random() - 0.42) * 3.2,
+          z: (Math.random() - 0.5) * 1.8,
+          r: Math.random() * 1.15 + 0.25,
+          speed: 0.65 + Math.random() * 0.5,
+        }));
+        const wrapRange = (value, size) => value - size * Math.floor(value / size);
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const pointer = { x: 0, y: 0 };
+
+        function resize() {
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = Math.round(canvas.clientWidth * dpr);
+          canvas.height = Math.round(canvas.clientHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        addEventListener("resize", resize);
+        resize();
+        addEventListener("pointermove", (event) => {
+          pointer.x = event.clientX / innerWidth - 0.5;
+          pointer.y = event.clientY / innerHeight - 0.5;
+        });
+
+        function frame(now) {
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+          if (!w || !h) {
+            if (!reduce) requestAnimationFrame(frame);
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          const drift = reduce ? 0 : now * 0.0024;
+          const pad = 16;
+          const span = w + pad * 2;
+          const field = dust.map((point) => {
+            const depth = 3.2 + point.z;
+            const scale = 210 / depth;
+            const x = wrapRange(point.u * span - drift * point.speed + pointer.x * 20, span) - pad;
+            const bob = reduce ? 0 : Math.sin(now * 0.00008 + point.u * 6.2) * 5;
+            return {
+              x,
+              y: h * 0.58 - point.y * scale + bob,
+              s: scale,
+              depth,
+              r: point.r,
+            };
+          });
+          field.sort((a, b) => b.depth - a.depth);
+          for (const star of field) {
+            ctx.globalAlpha = 0.35 * (0.25 + 40 / star.depth);
+            ctx.fillStyle = "#d1fae5";
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.r * (star.s / 140), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (!reduce) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
     </script>
   </body>
 </html>
