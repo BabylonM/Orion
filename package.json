@@ -1,0 +1,11 @@
+{
+  "name": "orion-ventures",
+  "private": true,
+  "description": "Orion Ventures site with the Narrative Lab connected to Grok.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
