@@ -342,24 +342,24 @@
             <div class="max-w-xl">
               <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Capital Graph</h2>
               <p class="text-gray-400 font-light">
-                Discover active software, AI, and infrastructure funds, mapped by geography, stage, and thesis.
+                Explore companies and projects across the Orion network.
               </p>
             </div>
             <div class="w-full md:w-auto relative group">
               <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               </div>
-              <label class="sr-only" for="fund-search">Search funds</label>
+              <label class="sr-only" for="fund-search">Search projects</label>
               <input
                 id="fund-search"
                 type="search"
-                placeholder="Search funds, sectors..."
+                placeholder="Search projects..."
                 class="w-full md:w-80 pl-12 pr-6 py-3 bg-black border border-white/10 text-white focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500/50 transition-all placeholder-gray-600"
               />
             </div>
           </div>
           <div id="fund-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-          <p id="fund-empty" class="hidden text-gray-500 text-sm">No funds match that search.</p>
+          <p id="fund-empty" class="hidden text-gray-500 text-sm">No projects match that search.</p>
         </div>
       </section>
 
@@ -412,17 +412,17 @@
 
     <script>
       const INVESTORS = [
-        { name: "Pantera Capital", type: "Crypto VC", focus: ["Web3", "DeFi", "PayFi"], stage: "Seed - Series B", checkSize: "$1M - $25M", location: "Global", logo: "P" },
-        { name: "a16z Crypto", type: "VC Firm", focus: ["Infrastructure", "L2s", "Stablecoins"], stage: "Seed to Growth", checkSize: "$3M - $50M", location: "US", logo: "A" },
-        { name: "Paradigm", type: "VC Firm", focus: ["DeFi", "Protocols", "Research"], stage: "Seed - Series A", checkSize: "$2M - $20M", location: "US", logo: "P" },
-        { name: "Multicoin Capital", type: "Crypto Fund", focus: ["Exchanges", "Wallets", "Bridges"], stage: "Token & Equity", checkSize: "$1M - $15M", location: "US / LATAM", logo: "M" },
-        { name: "Hashed", type: "Crypto VC", focus: ["Asia", "GameFi", "PayFi"], stage: "Early Stage", checkSize: "$500K - $10M", location: "Asia", logo: "H" },
-        { name: "Electric Capital", type: "VC Firm", focus: ["Developer Infra", "L1/L2", "Tooling"], stage: "Seed - Series A", checkSize: "$1M - $20M", location: "Global", logo: "E" },
-        { name: "Coinbase Ventures", type: "Corporate VC", focus: ["On/Off-Ramps", "KYC/AML", "Regtech"], stage: "Pre-seed - Series B", checkSize: "$250K - $10M", location: "Global", logo: "C" },
-        { name: "Animoca Ventures", type: "VC / Strategic", focus: ["Consumer", "Payments", "Web3 Apps"], stage: "Seed", checkSize: "$500K - $5M", location: "Global", logo: "A" },
-      ];
-
-      const nav = document.getElementById("nav");
+        { name:       const INVESTORS = [
+        { name: "LazAI", url: "https://lazai.network/", type: "Portfolio Project", focus: ["lazai.network"], logo: "L" },
+        { name: "Ink Finance", url: "https://www.inkfinance.xyz/", type: "Portfolio Project", focus: ["inkfinance.xyz"], logo: "I" },
+        { name: "UstarPay", url: "https://ustarpay.com/?lang=en", type: "Portfolio Project", focus: ["ustarpay.com"], logo: "U" },
+        { name: "Babylon Money", url: "https://babylonmoney.xyz/", type: "Portfolio Project", focus: ["babylonmoney.xyz"], logo: "B" },
+        { name: "Opacus", url: "https://opacus.xyz/", type: "Portfolio Project", focus: ["opacus.xyz"], logo: "O" },
+        { name: "TelGather", url: "https://telgather.com/", type: "Portfolio Project", focus: ["telgather.com"], logo: "T" },
+        { name: "AgentXYZ", url: "https://agentxyz.xyz/", type: "Portfolio Project", focus: ["agentxyz.xyz"], logo: "A" },
+        { name: "Metis", url: "https://www.metis.io/", type: "Portfolio Project", focus: ["metis.io"], logo: "M" },
+        { name: "Portal Sever", url: "https://portalsever.com/", type: "Portfolio Project", focus: ["portalsever.com"], logo: "P" },
+      ];d("nav");
       const onScroll = () => {
         const scrolled = window.scrollY > 20;
         nav.classList.toggle("bg-black/80", scrolled);
@@ -461,30 +461,28 @@
       };
       const renderFunds = (query) => {
         const q = query.trim().toLowerCase();
-        const rows = INVESTORS.filter((inv) => {
+        const rows = INVESTORS.filter((project) => {
           if (!q) return true;
           return (
-            inv.name.toLowerCase().includes(q) ||
-            inv.type.toLowerCase().includes(q) ||
-            inv.stage.toLowerCase().includes(q) ||
-            inv.location.toLowerCase().includes(q) ||
-            inv.focus.some((tag) => tag.toLowerCase().includes(q))
+            project.name.toLowerCase().includes(q) ||
+            project.url.toLowerCase().includes(q) ||
+            project.focus.some((tag) => tag.toLowerCase().includes(q))
           );
         });
-        grid.innerHTML = rows.map((inv) => `
-          <article class="group relative p-6 bg-dark-card border border-white/5 hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1">
+        grid.innerHTML = rows.map((project) => `
+          <a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${project.name} website"
+             class="group relative block p-6 bg-dark-card border border-white/5 hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1">
             <div class="flex justify-between items-start mb-8">
-              <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-xl font-display font-bold text-brand-400 border border-white/10 group-hover:bg-brand-500 group-hover:text-black transition-colors">${inv.logo}</div>
-              <span class="px-2 py-1 text-[10px] uppercase tracking-wider border border-white/10 text-gray-400 rounded-sm">${inv.type}</span>
+              <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-xl font-display font-bold text-brand-400 border border-white/10 group-hover:bg-brand-500 group-hover:text-black transition-colors">${project.logo}</div>
+              <span class="px-2 py-1 text-[10px] uppercase tracking-wider border border-white/10 text-gray-400 rounded-sm">${project.type}</span>
             </div>
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-300 transition-colors">${inv.name}</h3>
-            <div class="flex flex-wrap gap-2 mb-6 min-h-12">${inv.focus.map((tag) => `<span class="text-xs text-gray-500">#${tag}</span>`).join("")}</div>
-            <div class="space-y-3 pt-4 border-t border-white/5 text-sm text-gray-400">
-              <div class="flex items-center gap-2">${icon("briefcase")} ${inv.stage}</div>
-              <div class="flex items-center gap-2">${icon("dollar")} ${inv.checkSize}</div>
-              <div class="flex items-center gap-2">${icon("pin")} ${inv.location}</div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-300 transition-colors">${project.name}</h3>
+            <p class="text-xs text-gray-500 break-all">${project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>
+            <div class="flex items-center gap-2 pt-6 mt-6 border-t border-white/5 text-sm text-brand-400">
+              <span>Visit website</span>
+              <span aria-hidden="true">↗</span>
             </div>
-          </article>
+          </a>
         `).join("");
         empty.classList.toggle("hidden", rows.length > 0);
         grid.classList.toggle("hidden", rows.length === 0);
