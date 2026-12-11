@@ -456,8 +456,8 @@
       const icon = (name) => {
         const common = 'xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-800"';
         if (name === "briefcase") return `<svg ${common}><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`;
-        if (name === "dollar") return `<svg ${common}><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`;
-        return `<svg ${common}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+        if (name === "globe") return `<svg ${common}><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>`;
+        return `<svg ${common}><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
       };
       const renderFunds = (query) => {
         const q = query.trim().toLowerCase();
@@ -465,25 +465,30 @@
           if (!q) return true;
           return (
             project.name.toLowerCase().includes(q) ||
+            project.type.toLowerCase().includes(q) ||
             project.url.toLowerCase().includes(q) ||
             project.focus.some((tag) => tag.toLowerCase().includes(q))
           );
         });
-        grid.innerHTML = rows.map((project) => `
-          <a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${project.name} website"
-             class="group relative block p-6 bg-dark-card border border-white/5 hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1">
-            <div class="flex justify-between items-start mb-8">
-              <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-xl font-display font-bold text-brand-400 border border-white/10 group-hover:bg-brand-500 group-hover:text-black transition-colors">${project.logo}</div>
-              <span class="px-2 py-1 text-[10px] uppercase tracking-wider border border-white/10 text-gray-400 rounded-sm">${project.type}</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-300 transition-colors">${project.name}</h3>
-            <p class="text-xs text-gray-500 break-all">${project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>
-            <div class="flex items-center gap-2 pt-6 mt-6 border-t border-white/5 text-sm text-brand-400">
-              <span>Visit website</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-        `).join("");
+        grid.innerHTML = rows.map((project) => {
+          const domain = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+          return `
+            <a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${project.name} website"
+               class="group relative block p-6 bg-dark-card border border-white/5 hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex justify-between items-start mb-8">
+                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-xl font-display font-bold text-brand-400 border border-white/10 group-hover:bg-brand-500 group-hover:text-black transition-colors">${project.logo}</div>
+                <span class="px-2 py-1 text-[10px] uppercase tracking-wider border border-white/10 text-gray-400 rounded-sm">${project.type}</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-300 transition-colors">${project.name}</h3>
+              <div class="flex flex-wrap gap-2 mb-6 min-h-12">${project.focus.map((tag) => `<span class="text-xs text-gray-500">#${tag}</span>`).join("")}</div>
+              <div class="space-y-3 pt-4 border-t border-white/5 text-sm text-gray-400">
+                <div class="flex items-center gap-2">${icon("briefcase")} Portfolio Company</div>
+                <div class="flex items-center gap-2">${icon("globe")} ${domain}</div>
+                <div class="flex items-center gap-2">${icon("external")} Visit website</div>
+              </div>
+            </a>
+          `;
+        }).join("");
         empty.classList.toggle("hidden", rows.length > 0);
         grid.classList.toggle("hidden", rows.length === 0);
       };
