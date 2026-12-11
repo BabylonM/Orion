@@ -412,15 +412,14 @@
 
     <script>
       const INVESTORS = [
-        { name: "LazAI", url: "https://lazai.network/", type: "Portfolio Project", focus: ["lazai.network"], logo: "https://unavatar.io/x/LazAINetwork" },
-        { name: "Ink Finance", url: "https://www.inkfinance.xyz/", type: "Portfolio Project", focus: ["inkfinance.xyz"], logo: "https://unavatar.io/x/InkFinance" },
-        { name: "UstarPay", url: "https://ustarpay.com/?lang=en", type: "Portfolio Project", focus: ["ustarpay.com"], logo: "https://unavatar.io/x/UstarPay" },
-        { name: "Babylon Money", url: "https://babylonmoney.xyz/", type: "Portfolio Project", focus: ["babylonmoney.xyz"], logo: "https://unavatar.io/x/BabylonMoney" },
-        { name: "Opacus", url: "https://opacus.xyz/", type: "Portfolio Project", focus: ["opacus.xyz"], logo: "https://unavatar.io/x/Opacus" },
-        { name: "TelGather", url: "https://telgather.com/", type: "Portfolio Project", focus: ["telgather.com"], logo: "https://unavatar.io/x/TelGather" },
-        { name: "AgentXYZ", url: "https://agentxyz.xyz/", type: "Portfolio Project", focus: ["agentxyz.xyz"], logo: "https://unavatar.io/x/AgentXYZ" },
-        { name: "Metis", url: "https://www.metis.io/", type: "Portfolio Project", focus: ["metis.io"], logo: "https://unavatar.io/x/MetisL2" },
-        { name: "Portal Sever", url: "https://portalsever.com/", type: "Portfolio Project", focus: ["portalsever.com"], logo: "https://unavatar.io/x/portalsever" },
+        { name: "LazAI", url: "https://lazai.network/", type: "Portfolio Project", focus: ["lazai.network"], logo: "https://unavatar.io/x/LazAINetwork", favicon: "https://www.google.com/s2/favicons?domain=lazai.network&sz=128" },
+        { name: "Ink Finance", url: "https://www.inkfinance.xyz/", type: "Portfolio Project", focus: ["inkfinance.xyz"], logo: "https://unavatar.io/x/InkFinance", favicon: "https://www.google.com/s2/favicons?domain=inkfinance.xyz&sz=128" },
+        { name: "UstarPay", url: "https://ustarpay.com/?lang=en", type: "Portfolio Project", focus: ["ustarpay.com"], logo: "https://unavatar.io/x/UstarPay", favicon: "https://www.google.com/s2/favicons?domain=ustarpay.com&sz=128" },
+        { name: "Babylon Money", url: "https://babylonmoney.xyz/", type: "Portfolio Project", focus: ["babylonmoney.xyz"], logo: "https://unavatar.io/x/BabylonMoney", favicon: "https://www.google.com/s2/favicons?domain=babylonmoney.xyz&sz=128" },
+        { name: "Opacus", url: "https://opacus.xyz/", type: "Portfolio Project", focus: ["opacus.xyz"], logo: "https://unavatar.io/x/Opacus", favicon: "https://www.google.com/s2/favicons?domain=opacus.xyz&sz=128" },
+        { name: "AgentXYZ", url: "https://agentxyz.xyz/", type: "Portfolio Project", focus: ["agentxyz.xyz"], logo: "https://unavatar.io/x/AgentXYZ", favicon: "https://www.google.com/s2/favicons?domain=agentxyz.xyz&sz=128" },
+        { name: "Metis", url: "https://www.metis.io/", type: "Portfolio Project", focus: ["metis.io"], logo: "https://unavatar.io/x/MetisL2", favicon: "https://www.google.com/s2/favicons?domain=metis.io&sz=128" },
+        { name: "Portal Sever", url: "https://portalsever.com/", type: "Portfolio Project", focus: ["portalsever.com"], logo: "https://unavatar.io/x/portalsever", favicon: "https://www.google.com/s2/favicons?domain=portalsever.com&sz=128" },
       ];
       const nav = document.getElementById("nav");
       const onScroll = () => {
@@ -476,7 +475,7 @@
             <a href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${project.name} website"
                class="group relative block p-6 bg-dark-card border border-white/5 hover:border-brand-500/30 transition-all duration-300 hover:-translate-y-1">
               <div class="flex justify-between items-start mb-8">
-                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-brand-500/50 transition-colors overflow-hidden"><img src="${project.logo}" alt="${project.name} X profile logo" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.parentElement.textContent='${project.name.charAt(0)}'; this.parentElement.classList.add('text-xl','font-display','font-bold','text-brand-400');" /></div>
+                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-brand-500/50 transition-colors overflow-hidden"><img src="${project.logo}" data-fallback="" alt="${project.name} logo" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback===''){this.dataset.fallback='1';this.src='${project.favicon}';}else{this.style.display='none';this.parentElement.textContent='${project.name.charAt(0)}';this.parentElement.classList.add('text-xl','font-display','font-bold','text-brand-400');}" /></div>
                 <span class="px-2 py-1 text-[10px] uppercase tracking-wider border border-white/10 text-gray-400 rounded-sm">${project.type}</span>
               </div>
               <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-300 transition-colors">${project.name}</h3>
